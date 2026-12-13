@@ -62,7 +62,7 @@ td.b{font-weight:600}.bsh{display:flex;flex-wrap:wrap;align-items:end;justify-co
 .item.loaded{background:var(--accsoft)}
 td.diff{color:var(--acc);font-weight:700}
 .note{font-size:13px;color:var(--mute)}
-.tc{color:#fff!important;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3)}.tc0{background:#bb5b63!important}.tc1{background:#8b8b8b!important}.tc2{background:#c5850e!important}.tc3{background:#5cadff!important}.tc4{background:#19b699!important}.tc5{background:#5283ff!important}.tc6{background:linear-gradient(135deg,#e0e0e1,#77787e)!important}.tc7{background:linear-gradient(135deg,#6ccdff,#3b81ff)!important}.tc9{background:linear-gradient(135deg,#f1a2ff,#e23ffe)!important}
+.tc{color:#fff!important;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3)}.tc0{background:#bb5b63!important}.tc1{background:#8b8b8b!important}.tc2{background:#c5850e!important}.tc3{background:#5cadff!important}.tc4{background:#19b699!important}.tc5{background:#5283ff!important}.tc6{background:linear-gradient(135deg,#e0e0e1,#77787e)!important}.tc7{background:linear-gradient(135deg,#6ccdff,#3b81ff)!important}.tc8,.tc9{background:linear-gradient(135deg,#f1a2ff,#e23ffe)!important}
 .sum .tier{padding:8px 12px;border-radius:10px}.sum .tier.tc b,.sum .tier.tc span{color:#fff!important}
 </style>
 <main>
@@ -204,7 +204,7 @@ for(let l=285;l<290;l++){a(l+' (50%)',1000,700);if(l<289)a(l+1,1000,700)}a(290,2
 for(let l=290;l<295;l++){const[p,c]=l<293?[600,400]:[800,500];[20,40,60,80].forEach(x=>a(l+' ('+x+'%)',p,c));const n=l+1===295?[1000,500]:l<293?[600,400]:[800,500];a(l+1,n[0],n[1])}
 let cp=0,cc=0;LV.forEach(r=>{cp+=r[1];cc+=r[2];r.push(cp,cc)});
 const TIER=[['브론즈',5000],['실버',10000],['골드',15000],['플래티넘',20000],['에메랄드',30000],['사파이어',40000],['다이아몬드',50000],['마스터',70000,0],['그랜드마스터',110000,1],['챌린저',150000,2]];
-const DN=['노멀','하드','익스트림'],tcl=t=>t>=0&&t!==8?' tc tc'+t:'';
+const DN=['노멀','하드','익스트림'],tcl=t=>t>=0?' tc tc'+t:'';
 const KEY='maplanner:v1:',load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}},store=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 const blank=()=>({name:'',lv:-1,b:{}});
 const mk=(name,lv,b)=>({id:Math.random().toString(36).slice(2,9),name,lv:LV.findIndex(r=>r[0]===lv),b});
