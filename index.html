@@ -128,6 +128,7 @@ td.wrap{white-space:normal;text-align:left;min-width:14em}
 <section id="art" hidden>
 <div class="atp">
 <div class="atL">
+<h2 class="ath">챌린저스 아티팩트<button class="qbtn" id="artHelp" aria-label="챌린저스 아티팩트 설명 보기" title="참고 탭 설명으로">?</button></h2>
 <div class="atBig"><div><span class="small muted">레벨</span><b id="apLv">1</b><span class="small muted" id="apCap"></span></div><div><span class="small muted">경험치</span><b id="apEx">0%</b><div class="apbar"><i id="apBar"></i></div></div><div><span class="small muted">보유 공훈</span><b id="apGh">0</b><span class="small muted" id="apCost"></span></div></div>
 <div class="row apctl"><label>티어 <select id="apTier"></select></label><button id="apReset">초기화</button></div>
 <div class="scroll tbl wk apwk" style="max-height:none"><table id="apW"></table></div>
@@ -173,18 +174,18 @@ td.wrap{white-space:normal;text-align:left;min-width:14em}
 <style>
 .ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px;align-items:start}
 .ref details{border:1px solid var(--line);padding:10px 12px}.ref>details:first-child{grid-column:1/-1}.ref summary{font-weight:700;font-size:16px;cursor:pointer;min-height:32px}
-.ref ul{margin:6px 0 10px;padding-left:18px;font-size:14px}
+.ath{display:flex;align-items:center;gap:8px}.qbtn{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;font-size:14px;font-weight:700;line-height:1;flex:none}.cmw{display:inline-flex;flex-direction:column;align-items:stretch;max-width:100%}.cmw>.tbl{width:auto!important}#weekT,#seasonT{width:100%!important}#weekT td:nth-child(2),#seasonT td:nth-child(2){white-space:nowrap}.ref ul{margin:6px 0 10px;padding-left:18px;font-size:14px}
 .calcline{background:var(--accsoft);border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
 </style>
 <section id="ref" class="ref" hidden>
 <details open><summary>티어</summary><div class="tierw"><div class="tbl gt"><table id="tierT"></table></div><div class="tbl gt"><table id="tierC"></table></div></div>
 <h3>티어 버프</h3><div class="tbl gt"><table id="buffT"></table></div></details>
-<details open><summary>시즌 미션</summary><div class="tbl gt"><table id="seasonT"></table></div></details>
+<details open><summary>챌린저스 코인 미션</summary><div class="cmw"><div class="tbl gt"><table id="weekT"></table></div><p class="note">세 과제 중 하나 완료 후 [완료하기] · 매주 목 0시 초기화 · 주 1회, 최대 13회<br>주간 성장 패스: 10,000 메포로 지난주 미완료 1회 보충, 최대 12회</p><div class="tbl gt"><table id="seasonT"></table></div></div></details>
 <details open><summary>챌린저스 서플라이</summary>
 <ul><li>주간 최대 1,200만, 목 0시 초기화, 월드 내 캐릭터 공유</li><li>주간 보스는 높은 순 12개 합산, 힐데는 별도</li><li>같은 보스는 메이플ID당 주 1회(가장 높은 1회), 연습 모드 X</li><li>사냥은 1인 파티/비파티만, 처치 시점 티어 기준</li></ul>
 <div class="calcline" id="supCalc"></div>
 <div class="scroll"><table id="supRw"></table></div><h3>티어별 사냥 서플라이 (마리당)</h3><div class="scroll"><table id="supTier"></table></div><h3>보스별 서플라이 포인트</h3><div class="scroll" style="max-height:420px"><table id="supB"></table></div></details>
-<details open><summary>챌린저스 아티팩트</summary>
+<details open id="refArt"><summary>챌린저스 아티팩트</summary>
 <ul><li>공훈: 주간 미션 1개당 2개, 주 최대 20개 + 메소샵 교환권 주 10개(개당 1,000만 메소)</li><li>아티팩트 패스: 1,000 메포 = 지난주 못 받은 공훈 2개</li><li>강화 6회 누적 후 다음 강화는 명예 3배, 최대 레벨 초과분은 소멸</li></ul>
 <h3>공훈 주간 미션 (각 2개)</h3><p class="small" id="artMis"></p>
 <h3>강화표</h3><div class="scroll" style="max-height:360px"><table id="artE"></table></div>
@@ -315,6 +316,7 @@ $('#buffT').innerHTML=`<thead><tr><th>버프</th>${['비기너','브론즈','실
 ['HEXA 스탯',[['HEXA 스탯1 활성화',300]]],['HEXA 스탯',[['HEXA 스탯2 활성화',500]]],['HEXA 스탯',[['HEXA 스탯3 활성화',500]]],['HEXA 스탯',[['HEXA 스탯4 활성화',1000]]],
 ['전투력',[['전투력 1000만 달성',100]]],['전투력',[['전투력 3000만 달성',300]]],['전투력',[['전투력 5000만 달성',300]]],['전투력',[['전투력 7000만 달성',500]]],['전투력',[['전투력 1억 달성',500]]],['전투력',[['전투력 1억 5000만 달성',1000]]],['전투력',[['전투력 2억 달성',1000]]],
 ['무기 해방',[['제네시스 1차 해방하기',500]]],['무기 해방',[['제네시스 2차 해방하기',1000]]]];
+$('#weekT').innerHTML='<thead><tr><th>분류</th><th>주간 미션</th><th>챌린저스 코인</th></tr></thead><tbody>'+['레벨 범위 몬스터 5,000마리 처치','몬스터파크 6회 완료','심볼 일일 퀘스트 12회 완료'].map((m,k)=>`<tr>${k?'':'<td rowspan="3" class="b">주간 성장</td>'}<td>${m}</td>${k?'':'<td rowspan="3">1,500</td>'}</tr>`).join('')+'</tbody><tfoot><tr><th colspan="2">합계 (13주)</th><th>19,500</th></tr></tfoot>';
 $('#seasonT').innerHTML='<thead><tr><th>분류</th><th>시즌 미션</th><th>챌린저스 코인</th></tr></thead><tbody>'+SM.map(([c,rs])=>rs.map((r,k)=>`<tr>${k?'':`<td rowspan="${rs.length}" class="b">${c}</td>`}<td class="${k?'l':''}">${r[0]}</td>${k?'':`<td rowspan="${rs.length}">${fmt(r[1])}</td>`}</tr>`).join('')).join('')+`</tbody><tfoot><tr><th colspan="2">합계</th><th>${fmt(SM.reduce((a,[,rs])=>a+rs[0][1],0))}</th></tr></tfoot>`;}
 $('#tierT').closest('.tierw').insertAdjacentHTML('afterend','<p class="note">도전자 훈장: 보공 +5%<br>도전자 칭호: 올스탯 +20, 최대 HP/MP +1000, 공/마 +10, 보공 +10%</p>');
 $('#supRw').innerHTML=tb(['리워드 기준','보상','수량','주간 최대'],[['10,000포인트당','상급 EXP 교환권',6,7200],['50,000포인트당','희미한 솔 에르다의 기운',1,240],['300,000포인트당','솔 에르다 조각',1,40]]);
@@ -437,6 +439,7 @@ $('#apW').addEventListener('click',e=>{if(awNo){awNo=false;return}const h=e.targ
 $('#apTier').onchange=e=>{ap.tier=+e.target.value;if(ap.lv>ART[ap.tier]){}apView();apSim()};
 $('#apReset').onclick=()=>{const t=ap.tier,wk=ap.w;ap=apNew();ap.tier=t;ap.w=wk;Object.defineProperty(ap,'gh',{get(){return apTot()-ap.used},set(){},configurable:true});apLast=null;apView()};
 apView();apSim();
+$('#artHelp').onclick=()=>{document.querySelector('nav button[data-tab="ref"]').click();const d=$('#refArt');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
 
 // 2026윈터
 const RG=['세르니움','아르크스','오디움','도원경','아르테리아','카르시온'],DAYS=91,YO='일월화수목금토';
