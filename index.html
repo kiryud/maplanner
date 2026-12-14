@@ -513,7 +513,7 @@ $('#cnSm').innerHTML=`<thead><tr><th>분류</th><th>시즌 미션</th><th>코인
 const T=tot[WN-1],H=hc[WN-1];
 const A=shop('csN','일반',CD.csN,'코인',T,1),B=shop('csU','상급',CD.csU,'상급 코인',H,1);$('#cnS').innerHTML=A.html+B.html;
 const V=eEarn(),tc=cum(V.t);
-let e=`<thead><tr><th class="cn">스페셜 드링크</th><th class="cv">코인</th>${wh(EW)}</tr></thead><tbody><tr><td class="cn">레범몬 1만 마리</td><td>5,000</td>${[...Array(EW)].map((_,w)=>w<EDW?cell('ev',w,+co.ev[w]):'<td class="na"></td>').join('')}</tr></tbody><tfoot><tr><th class="cn">주차 획득</th><th></th>${V.t.map((v,w)=>`<th>${w<EDW&&v?fmt(v):''}</th>`).join('')}</tr><tr><th class="cn">누적</th><th>${fmt(tc[EW-1])}</th>${tc.map(v=>`<th>${fmt(v)}</th>`).join('')}</tr></tfoot>`;
+let e=`<thead><tr><th class="cn">스페셜 드링크</th><th class="cv">코인</th>${wh(EW)}</tr></thead><tbody><tr><td class="cn">레범몬 1만 마리</td><td>5,000</td>${[...Array(EW)].map((_,w)=>w<EDW?cell('ev',w,+co.ev[w]):'<td class="na"></td>').join('')}</tr></tbody><tfoot><tr><th class="cn" colspan="2">주차 획득</th>${V.t.map((v,w)=>`<th>${w<EDW&&v?fmt(v):''}</th>`).join('')}</tr><tr><th class="cn">누적</th><th>${fmt(tc[EW-1])}</th>${tc.map(v=>`<th>${fmt(v)}</th>`).join('')}</tr></tfoot>`;
 $('#evM').innerHTML=e;
 const X=shop('evA','강화',CD.evA,'코인',tc[EW-1],1),Y=shop('evB','성장',CD.evB,'코인',tc[EW-1]-X.used,1);
 $('#evS').innerHTML=X.html+Y.html;
