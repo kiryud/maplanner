@@ -184,9 +184,9 @@ td.wrap{white-space:normal;text-align:left;min-width:14em}
 </style>
 <section id="check" class="ck" hidden>
 <div class="alert">260 달성 직후, 261 되기 전에 버닝 BEYOND MAX 지정. 지정 후 달성한 레벨 보상만 나오고, 261에서 시작하면 283→284를 맨몸으로 올려야 함.</div>
+<div id="ckBody"></div>
 <div class="lvh"><h2>이벤트 기간</h2><button id="perFold" class="tgb" aria-expanded="true">접기</button></div>
 <div class="scroll" id="perW"><table id="perT"></table></div>
-<div id="ckBody"></div>
 <p class="note">체크 상태는 이 브라우저에만 저장됩니다.</p>
 </section>
 
@@ -323,7 +323,7 @@ const CK=[['레벨업',[['260 달성 즉시 버닝 BEYOND MAX 지정','캐릭터
 ['메인 이벤트 보상',[['챌린저스 티어 달성 보상','브론즈부터 도달한 티어까지',E,'이벤트 기간 3/17(수) 23:59'],['챌린저스 패스 보상','패스 레벨 1 ~ 30',E,'이벤트 기간 3/17(수) 23:59'],['HEXA 버닝 강화 미션 보상','솔 에르다 누적 사용, 조각 누적 사용, 스탯 코어 20레벨',E,'이벤트 3/17(수) 23:59 · 솔 에르다 사용 3/18 02:00']]]];
 let ck=load('check',{});
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())},dday=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);const n=Math.round((new Date(y,m-1,d)-today())/864e5);return n>0?'D-'+n:n===0?'D-DAY':'종료'};
-function ckView(){$('#ckBody').innerHTML=CK.map(([t,it],gi)=>{const done=it.filter((x,i)=>ck[gi+'-'+i]).length;return`<h2>${t}<span class="prog">${done}/${it.length}</span></h2>`+it.map(([a,d,dt,dl],i)=>`<label><input type="checkbox" data-k="${gi}-${i}" ${ck[gi+'-'+i]?'checked':''}><span>${a}${d?`<span class="d">${d}</span>`:''}${dl?`<span class="dl">${dt?`<b>${dday(dt)}</b> `:''}${dl}</span>`:''}</span></label>`).join('')}).join('')}
+function ckView(){$('#ckBody').innerHTML=[2,1,0].map(gi=>{const [t,it]=CK[gi];const done=it.filter((x,i)=>ck[gi+'-'+i]).length;return`<h2>${t}<span class="prog">${done}/${it.length}</span></h2>`+it.map(([a,d,dt,dl],i)=>`<label><input type="checkbox" data-k="${gi}-${i}" ${ck[gi+'-'+i]?'checked':''}><span>${a}${d?`<span class="d">${d}</span>`:''}${dl?`<span class="dl">${dt?`<b>${dday(dt)}</b> `:''}${dl}</span>`:''}</span></label>`).join('')}).join('')}
 const PER=[['챌린저스 월드 육성','12/17(목) 점검 후','3/18(목) 점검 전','2027-03-18'],['챌린저스 미션·패스·아티팩트·HEXA 버닝·버닝 MAX·BEYOND MAX·워밍업 챌린지','12/17','3/17(수) 23:59',E],['서플라이 적립','12/17','3/17(수) 23:59',E],['서플라이 보상 수령','12/17','3/24(수) 23:59 (3/18부터 일반 월드)','2027-03-24'],['출석 화이트 아르크스 (주 5회, 최대 40회)','12/17','2/17(수) 23:59','2027-02-17'],['접속 사막의 함박눈 (눈꽃 주 5시간)','12/17','2/17(수) 23:59','2027-02-17'],['눈꽃 교환 아이템 사용','','2/18(목) 02:00','2027-02-18'],['제네시스 패스 PLUS 보스 미션 오픈','1/21(목)부터 매주','2/18(목) 마지막 오픈','2027-02-18'],['1차 사전 리프','1/21(목) 점검 후','2/17(수) 23:59','2027-02-17'],['2차 사전 리프','2/18(목) 점검 후','3/17(수) 23:59',E],['종료 리프','3/18(목) 점검 후','3/31(수) 23:59','2027-03-31'],['아이템 버닝 PLUS 장비 성장','12/17','3/17(수) 23:59',E],['아이템 버닝 PLUS 장비 사용','','5/19(수) 23:59','2027-05-19']];
 $('#perT').innerHTML=`<thead><tr><th class="l">항목</th><th class="l">시작</th><th class="l">종료</th><th>남은 날</th></tr></thead><tbody>${PER.map(r=>`<tr><td class="l">${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td><td><b>${dday(r[3])}</b></td></tr>`).join('')}</tbody>`;
 let perFold=load('perFold',false);const applyPer=()=>{$('#perW').hidden=perFold;$('#perFold').textContent=perFold?'펼치기':'접기';$('#perFold').setAttribute('aria-expanded',!perFold)};applyPer();$('#perFold').onclick=()=>{perFold=!perFold;store('perFold',perFold);applyPer()};
